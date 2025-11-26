@@ -1,0 +1,384 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Avaliação Clínica — Paciente: Babi</title>
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --muted:#9aa4b2;
+    --glass: rgba(255,255,255,0.03);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(180deg,#071021 0%, #0f1724 60%);
+    color:#e6eef6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .container{
+    width:100%;
+    max-width:920px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:28px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+    border:1px solid rgba(255,255,255,0.04);
+    position:relative;
+    overflow:hidden;
+  }
+  header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:74px; height:74px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg,#0b2540, #123052);
+    box-shadow: inset 0 2px 8px rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.03);
+    flex-shrink:0;
+  }
+  .logo svg{width:46px;height:46px}
+  h1{font-size:20px;margin:0}
+  p.lead{margin:2px 0 0;color:var(--muted);font-size:13px}
+  main{display:grid;grid-template-columns:1fr 360px; gap:18px; margin-top:18px}
+  .card{
+    background:var(--card);
+    padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+  }
+  .quiz-question{margin-bottom:12px}
+  .choices{display:flex;flex-direction:column;gap:8px}
+  .choice{
+    background:var(--glass); padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid rgba(255,255,255,0.02);
+    transition: transform .12s ease, background .12s;
+  }
+  .choice:hover{transform:translateY(-3px)}
+  .choice.active{background:linear-gradient(90deg,#112a3f, #092033); border-color:rgba(255,107,107,0.18)}
+  .btn{
+    display:inline-block; padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff8b8b);
+    color:#081018;font-weight:700;border:none;cursor:pointer;margin-top:8px;
+    box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+  }
+  .muted{color:var(--muted); font-size:13px}
+  /* Right column */
+  .sidebar{display:flex;flex-direction:column;gap:12px}
+  .mascot{
+    background:linear-gradient(180deg,#071429,#0b1a29); padding:18px;border-radius:12px;text-align:center;
+  }
+  .mascot svg{width:120px;height:120px;margin:0 auto;display:block}
+  .mascot p{margin:8px 0 0;color:var(--muted)}
+  .result{
+    text-align:center;padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.01));
+  }
+  .laudo{
+    background:linear-gradient(90deg,#06101a,#071726);
+    padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03); margin-top:12px;
+    font-family: "Courier New", monospace; font-size:14px; color:#cfe7ff; text-align:left;
+  }
+  .schedule{
+    display:flex;gap:8px;justify-content:center;margin-top:12px;
+  }
+  .slot{padding:8px 10px;border-radius:10px;background:var(--glass);cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+  .slot.active{background:linear-gradient(90deg,#1b435d,#15384f); border-color:rgba(255,107,107,0.18)}
+  footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+  /* responsive */
+  @media (max-width:900px){
+    main{grid-template-columns:1fr; }
+    .sidebar{order:-1}
+  }
+  /* small animations */
+  .sparkle{position:absolute;right:-80px;top:-80px;opacity:0.08;transform:rotate(12deg)}
+  .heart {
+    display:inline-block; transform-origin:center; transition: transform .18s ease;
+  }
+  .heart.pulse{animation: pulse 800ms ease;}
+  @keyframes pulse{
+    0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Avaliação clinica">
+    <svg class="sparkle" width="260" height="260" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path d="M100 10 L120 80 L190 100 L120 120 L100 190 L80 120 L10 100 L80 80 Z" fill="#ff6b6b"/>
+    </svg>
+    <header>
+      <div class="logo" aria-hidden>
+        <!-- simple paw + heart -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <circle cx="32" cy="36" r="14" fill="#ff8b8b"/>
+          <path d="M20 20c3-6 12-8 16-2 4-6 13-4 16 2 3 6-2 14-10 14-8 0-11-6-11-6s-3 6-11 6c-8 0-13-8-10-14z" fill="#081018" opacity=".85"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Avaliação Clínica — Paciente:Babi Tutor: <span id="patientName">Matheus</span></h1>
+        <p class="lead">Dra. <span id="doctorName"> </span>, preciso do seu diagnóstico rápido. 😉</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="quizTitle">
+        <h2 id="quizTitle">Realizar diagnóstico</h2>
+        <p class="muted">Responda rapidinho como se fosse uma avaliação clínica — (só 3 perguntas).</p>
+
+        <div id="quizArea">
+          <div class="quiz-question" data-q="1">
+            <strong>1. Quando você ve o tutor, seus batimentos ficam:</strong>
+            <div class="choices">
+              <div class="choice" data-value="normais">Normais</div>
+              <div class="choice" data-value="acelerados">Acelerados</div>
+              <div class="choice" data-value="cachorro">Tipo cachorro vendo o dono</div>
+            </div>
+          </div>
+
+          <div class="quiz-question" data-q="2">
+            <strong>2. Qual o tratamento indicado para saudade moderada da Dra?</strong>
+            <div class="choices">
+              <div class="choice" data-value="msg">Mandar mensagem</div>
+              <div class="choice" data-value="lembrar">Lembrar da última vez que saímos</div>
+              <div class="choice" data-value="sair">Marcar de se ver de novo</div>
+            </div>
+          </div>
+
+          <div class="quiz-question" data-q="3">
+            <strong>3. No fim do semestre a médica precisa de:</strong>
+            <div class="choices">
+              <div class="choice" data-value="cafe">Café</div>
+              <div class="choice" data-value="forca">Força</div>
+              <div class="choice" data-value="companhia">Companhia (a minha 👀)</div>
+            </div>
+          </div>
+
+          <button class="btn" id="seeDiagnosis">Ver diagnóstico</button>
+        </div>
+
+        <div id="diagnosis" style="display:none;margin-top:12px">
+          <div class="laudo" role="status" aria-live="polite" id="laudoText">
+            <!-- laudo texto preenchido por JS -->
+          </div>
+
+          <div style="text-align:center">
+            <button class="btn" id="scheduleBtn" style="margin-top:12px">Marcar consulta (sair comigo 😄)</button>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="sidebar">
+        <div class="mascot card" aria-hidden>
+          <!-- mascot SVG -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mascote fofo">
+            <g>
+              <ellipse cx="100" cy="138" rx="48" ry="30" fill="#ffe7d6"/>
+              <circle cx="70" cy="90" r="32" fill="#ffd6d6"/>
+              <circle cx="130" cy="90" r="32" fill="#ffd6d6"/>
+              <circle cx="85" cy="80" r="6" fill="#081018"/>
+              <circle cx="115" cy="80" r="6" fill="#081018"/>
+              <path d="M80 110 q20 18 40 0" stroke="#081018" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M56 58 q20 -20 44 0" stroke="#ff8b8b" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+            </g>
+          </svg>
+          <p class="muted">Mascote: "Dra. Patinha" — clique pra ver uma cantadinha.</p>
+          <div style="text-align:center;margin-top:8px">
+            <button class="btn" id="mascotBtn" aria-pressed="false">Falar com a mascote</button>
+          </div>
+        </div>
+
+        <div class="card result" id="quickResult">
+          <strong>Resumo rápido</strong>
+          <p class="muted" id="summary">Responda o diagnóstico para ver o laudo.</p>
+          <div id="miniSlots" style="display:none" class="schedule">
+            <div class="slot" data-slot="essa-semana">Essa semana</div>
+            <div class="slot" data-slot="semana-que-vem">Semana que vem</div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <strong>Mensagem de apoio</strong>
+          <p class="muted" style="margin-top:8px">Fim do semestre é tenso. Se quiser, tenho café, força e ombro amigo. Boa sorte, Dra. <span id="docName2">[Nome dela]</span>.</p>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      <small class="muted">Feito por Matheus • Um convite clínico com carinho ❤️</small>
+    </footer>
+  </div>
+
+<script>
+  // small utils
+  const doctorPlaceholder = "[Maria]";
+  // Attempt to personalize if URL has ?name=Nome
+  function getQueryParam(k){ const p = new URLSearchParams(location.search); return p.get(k); }
+  const docName = getQueryParam('name') || doctorPlaceholder;
+  document.getElementById('doctorName').textContent = docName;
+  document.getElementById('docName2').textContent = docName;
+
+  // quiz state
+  const answers = {};
+  document.querySelectorAll('.choice').forEach(ch => {
+    ch.addEventListener('click', ()=> {
+      const parent = ch.closest('.choices');
+      parent.querySelectorAll('.choice').forEach(c=>c.classList.remove('active'));
+      ch.classList.add('active');
+      const q = ch.closest('.quiz-question').dataset.q;
+      answers[q] = ch.dataset.value;
+      // update mini-summary
+      updateSummary();
+    });
+  });
+
+  function updateSummary(){
+    const s = document.getElementById('summary');
+    if(Object.keys(answers).length === 0){ s.textContent = "Responda o diagnóstico para ver o laudo."; document.getElementById('miniSlots').style.display='none'; return; }
+    const moods = Object.values(answers).join(', ');
+    s.textContent = "Respostas: " + moods;
+    if(Object.keys(answers).length === 3){ document.getElementById('miniSlots').style.display='flex'; } 
+  }
+
+  // see diagnosis
+  document.getElementById('seeDiagnosis').addEventListener('click', ()=>{
+    if(Object.keys(answers).length < 3){
+      alert('Responda as 3 perguntas rapidinho 😉');
+      return;
+    }
+    // produce laudo based on answers (funny logic)
+    const b = answers['1'];
+    const t = answers['2'];
+    const c = answers['3'];
+    let severity = 0;
+    if(b === 'acelerados' || b === 'cachorro') severity += 1;
+    if(t === 'sair') severity += 2;
+    if(c === 'companhia') severity += 2;
+    let rec = [];
+    if(severity >= 4){
+      rec = ["Reavaliação presencial", "Passeio leve (pra relaxar)", "Dose alta de risadas", "Marcação de consulta — paciente exige presença"];
+    } else if(severity >= 2){
+      rec = ["Mensagem carinhosa", "Café e conversa", "Possível encontro rápido após o semestre"];
+    } else {
+      rec = ["Observação", "Manter contato", "Apoio moral no final do semestre"];
+    }
+
+    const laudo = [
+      "=== LAUDO CLÍNICO — Paciente: Babi ===",
+      "Data: " + new Date().toLocaleDateString(), 
+      "Sintomatologia detectada:  Falta de uma veterinaria em casa   ", 
+      "- Batimentos:  acelerados   " ,
+      "- Tratamento sugerido: sair com o tutor para avaliar possiveis novos riscos    " ,
+      "- Necessidade de companhia: imediata recomendavem dormir na casa do tutor para melhor avaliacao    " ,
+      "",
+      "Diagnóstico:    " + (severity >= 3 ? "Sinais claros de querer ver a Dra. presencialmente." : "Saudade controlável, mas acompanhamento recomendado."),
+      "",
+      "Prescrição: BEIJOS DA DRA NO TUTOR DE 10 EM 10 MIN",
+      ...rec.map(r => "- " + r),
+      "",
+      "Observações: Dra. " + docName + ", seu atendimento é essencial. 😉"
+    ].join("\n");
+
+    document.getElementById('laudoText').textContent = laudo;
+    document.getElementById('quizArea').style.display = 'none';
+    document.getElementById('diagnosis').style.display = 'block';
+    document.getElementById('quickResult').querySelector('#summary').textContent = "Laudo pronto — clique em 'Marcar consulta' pra agendar.";
+  });
+
+  // schedule behavior
+  document.getElementById('scheduleBtn').addEventListener('click', ()=>{
+    openScheduleDialog();
+  });
+
+  function openScheduleDialog(){
+    const slots = document.querySelectorAll('#miniSlots .slot');
+    // simple modal-like prompt using confirm/prompt? We'll create a simple inline UI
+    const modal = document.createElement('div');
+    modal.style.position='fixed'; modal.style.left=0; modal.style.top=0; modal.style.right=0; modal.style.bottom=0;
+    modal.style.background='rgba(2,6,23,0.6)'; modal.style.display='flex'; modal.style.alignItems='center'; modal.style.justifyContent='center';
+    modal.innerHTML = `
+      <div style="width:92%;max-width:520px;background:linear-gradient(180deg,#071022,#0b1420);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);color:#eaf6ff">
+        <h3 style="margin:0 0 6px">Marcar consulta (sair comigo)</h3>
+        <p class="muted" style="margin-top:0">Escolha um dos horários disponíveis — é só uma desculpa pra tomar um café e comemorar o fim do semestre com você.</p>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="slot" data-when="essa-semana">Essa semana</button>
+          <button class="slot" data-when="semana-que-vem">Semana que vem</button>
+          <button class="slot" data-when="apos-semmestre">Depois do semestre</button>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="cancelSchedule" class="btn" style="background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);box-shadow:none">Cancelar</button>
+          <button id="confirmSchedule" class="btn">Confirmar</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    let selected = null;
+    modal.querySelectorAll('.slot').forEach(s=>{
+      s.addEventListener('click', ()=>{
+        modal.querySelectorAll('.slot').forEach(x=>x.style.border='1px solid rgba(255,255,255,0.02)');
+        s.style.border='2px solid rgba(255,107,107,0.25)'; selected = s.dataset.when;
+      });
+    });
+
+    modal.querySelector('#cancelSchedule').addEventListener('click', ()=>modal.remove());
+    modal.querySelector('#confirmSchedule').addEventListener('click', ()=>{
+      if(!selected){ alert('Escolha uma opção :)'); return; }
+      // show confirmation and an optional "copiar convite" (mailto)
+      const conf = document.createElement('div');
+      conf.style.position='fixed'; conf.style.left=0; conf.style.top=0; conf.style.right=0; conf.style.bottom=0;
+      conf.style.background='rgba(2,6,23,0.6)'; conf.style.display='flex'; conf.style.alignItems='center'; conf.style.justifyContent='center';
+      conf.innerHTML = `
+        <div style="width:92%;max-width:520px;background:linear-gradient(180deg,#081224,#081226);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);color:#eaf6ff">
+          <h3 style="margin:0">Consulta agendada!</h3>
+          <p class="muted" style="margin-top:6px">Você escolheu: <strong>${selected}</strong></p>
+          <p style="margin-top:8px">Vou esperar  Boa sorte no fim do semestre — vou torcer por você. Quer que eu copie uma mensagem simpática pra você mandar?</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button id="closeConf" class="btn" style="background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);box-shadow:none">Fechar</button>
+            <button id="copyMsg" class="btn">Copiar mensagem</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(conf);
+      modal.remove();
+
+      conf.querySelector('#closeConf').addEventListener('click', ()=>conf.remove());
+      conf.querySelector('#copyMsg').addEventListener('click', ()=>{
+        const message = `Oi ${docName}, tudo bem? Podemos marcar algo ${selected === 'essa-semana'? 'essa semana' : selected === 'semana-que-vem' ? 'na semana que vem' : 'depois do semestre'}? Queria muito te ver 😊`;
+        navigator.clipboard?.writeText(message).then(()=>{
+          alert('Mensagem copiada! Agora é só colar e enviar pelo WhatsApp. Boa sorte!');
+          conf.remove();
+        }).catch(()=>{ prompt('Copie essa mensagem manualmente:', message); conf.remove(); });
+      });
+    });
+  }
+
+  // mascot phrases
+  const mascotBtn = document.getElementById('mascotBtn');
+  const phrases = [
+    "Dra. Patinha diz: 'Se sorrir assim de novo, vou pedir internação pro paciente Matheus.'",
+    "Dra. Patinha: 'Recomendação: passeio com Matheus para recuperação emocional.'",
+    "Dra. Patinha: 'Cuidado! Alto nível de charme detectado na presença da Dra.'",
+    "Dra. Patinha: 'Receita do dia: café + conversa + risadas.'"
+  ];
+  mascotBtn.addEventListener('click', ()=>{
+    const idx = Math.floor(Math.random()*phrases.length);
+    alert(phrases[idx]);
+    // tiny heart pulse
+    mascotBtn.classList.add('pulse');
+    setTimeout(()=>mascotBtn.classList.remove('pulse'),700);
+  });
+
+  // allow customizing patient name from URL ?patient=Nome
+  const pName = getQueryParam('patient');
+  if(pName){ document.getElementById('patientName').textContent = pName; }
+
+</script>
+</body>
+</html>
